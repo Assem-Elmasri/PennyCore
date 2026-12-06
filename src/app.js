@@ -9,7 +9,7 @@ import { randomUUID } from 'node:crypto';
 import { env } from './config/env.js';
 import { logger } from './config/logger.js';
 import routes from './routes.js';
-import { notFound } from './middlewares/notFound.js';
+// import { notFound } from './middlewares/notFound.js';
 import { errorHandler } from './middlewares/errorHandler.js';
 
 
@@ -42,6 +42,6 @@ app.use('/api', rateLimit({
 
 app.use('/api/v1', routes);
 
-app.use(notFound);
+// app.use(notFound);
 
 app.use(errorHandler);
