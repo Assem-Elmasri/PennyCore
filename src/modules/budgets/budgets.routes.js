@@ -1,7 +1,7 @@
 import { Router } from "express";
 import { validate } from "../../middlewares/validate";
 import { authenticate } from "../../middlewares/authenticate";
-import * as s from "./budgets.service";
+import * as s from "./budgets.schema";
 import * as c from "./budgets.controller";
 
 const router = Router();
