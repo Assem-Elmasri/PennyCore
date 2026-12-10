@@ -5,7 +5,7 @@ import usersRoutes from "./modules/users/users.routes.js";
 import categoriesRoutes from "./modules/categories/categories.routes.js";
 import transactionsRoutes from "./modules/transactions/transactions.routes.js";
 import budgetsRoutes from "./modules/budgets/budgets.routes.js";
-// import reportsRoutes from './modules/reports/reports.routes.js';
+import reportsRoutes from "./modules/reports/reports.routes.js";
 
 const router = Router();
 
@@ -27,5 +27,5 @@ router.use("/users", usersRoutes);
 router.use("/categories", categoriesRoutes);
 router.use("/transactions", transactionsRoutes);
 router.use("/budgets", budgetsRoutes);
-// router.use('/reports', reportsRoutes);
+router.use("/reports", reportsRoutes);
 export default router;

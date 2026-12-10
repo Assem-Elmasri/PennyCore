@@ -1,0 +1,12 @@
+import { Router } from "express";
+import { authenticate } from "../../middlewares/authenticate.js";
+import { validate } from "../../middlewares/validate.js";
+import * as s from "./reports.schema.js";
+import * as c from "./reports.controller.js";
+const router = Router();
+router.use(authenticate);
+router.get("/summary", validate(s.monthSchema), c.summary);
+router.get("/by-category", validate(s.monthSchema), c.byCategory);
+router.get("/trends", validate(s.trendsSchema), c.trends);
+router.get("/export", validate(s.exportSchema), c.exportCsv);
+export default router;
