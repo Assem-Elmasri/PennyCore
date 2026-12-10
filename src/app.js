@@ -12,7 +12,6 @@ import { randomUUID } from "node:crypto";
 import { env } from "./config/env.js";
 import { logger } from "./config/logger.js";
 import routes from "./routes.js";
-// import { notFound } from './middlewares/notFound.js';
 import { errorHandler } from "./middlewares/errorHandler.js";
 
 export const app = express();
@@ -30,7 +29,7 @@ app.use(pinoHttp({ logger, genReqId: (req) => req.id })); // Use the request ID 
 const openapi = parse(
   readFileSync(new URL("./docs/openapi.yaml", import.meta.url), "utf8"),
 );
-if (env.NODE_ENV !== "production")
+if (env.NODE_ENV !== "prod")
   app.use("/docs", swaggerUi.serve, swaggerUi.setup(openapi));
 
 app.use(helmet()); // Use Helmet to set various HTTP headers for security
@@ -55,7 +54,5 @@ app.use(
 );
 
 app.use("/api/v1", routes);
-
-// app.use(notFound);
 
 app.use(errorHandler);
