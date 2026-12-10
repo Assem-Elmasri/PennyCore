@@ -1,0 +1,42 @@
+openapi: 3.0.3
+info:
+  title: Expense & Budget Tracker API
+  version: 1.0.0
+servers:
+  - url: /api/v1
+components:
+  securitySchemes:
+    bearerAuth: { type: http, scheme: bearer, bearerFormat: JWT }
+security:
+  - bearerAuth: []
+paths:
+  /auth/login:
+    post:
+      tags: [Auth]
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+          schema:
+            type: object
+            required: [email, password]
+            properties:
+              email: { type: string, format: email }
+              password: { type: string }
+      responses:
+        "200": { description: Logged in; returns user and accessToken }
+        "401": { description: Invalid credentials }
+  /transactions:
+    get:
+      tags: [Transactions]
+      parameters:
+        - { in: query, name: page, schema: { type: integer, default: 1 } }
+        - { in: query, name: limit, schema: { type: integer, default: 20 } }
+        - {
+            in: query,
+            name: type,
+            schema: { type: string, enum: [INCOME, EXPENSE] },
+          }
+      responses:
+        "200": { description: Paginated transactions }
