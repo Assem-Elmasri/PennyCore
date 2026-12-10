@@ -50,14 +50,14 @@ export async function refresh(token) {
   if (!stored) throw ApiError.unauthorized("Invalid refresh token");
 
   if (stored.revokedAt) {
-    await repo.revokeRefreshToken(stored.id);
+    await repo.revokeAllforUser(stored.userId);
     throw ApiError.unauthorized("Refresh token reused detected");
   }
 
   if (stored.expiresAt < new Date())
     throw ApiError.unauthorized("Refresh token has expired");
 
-  await repo.revokeAllforUser(stored.userId);
+  await repo.revokeRefreshToken(stored.id);
   const user = await repo.findUserById(stored.userId);
 
   return issueTokens(user);
