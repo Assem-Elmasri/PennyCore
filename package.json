@@ -1,10 +1,13 @@
 {
   "name": "PennyCore",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Personal budget and expenses tracker",
+  "main": "src/server.js",
   "type": "module",
-  "engines": { "node": ">=22" },
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "dev": "tsx watch src/server.js",
     "start": "node --import tsx src/server.js",
@@ -43,7 +46,7 @@
     "nodemon": "^3.1.14",
     "pino-pretty": "^13.2.0",
     "prettier": "^3.10.2",
-    "prisma": "^7.10.1",
+    "prisma": "7.10.1",
     "supertest": "^7.3.2",
     "vitest": "^5.1.2"
   }

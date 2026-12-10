@@ -1,6 +1,6 @@
 # PennyCore
 
-A personal budget & expenses tracking REST API - users record income and
+A personal budget & expenses tracking REST API — users record income and
 expenses by category, set monthly budgets per category, and get spending
 reports, trends, and CSV exports.
 
@@ -14,19 +14,19 @@ structured logging.
 
 ## Features
 
-- **Authentication** - Argon2 password hashing, short-lived JWT access
+- **Authentication** — Argon2 password hashing, short-lived JWT access
   tokens (15 min), and opaque refresh tokens stored hashed in the database,
   delivered in an `httpOnly` cookie, rotated on every use, with
   reuse detection that revokes all sessions if a stolen token is replayed.
-- **Categories** - per-user income/expense categories with colors and
+- **Categories** — per-user income/expense categories with colors and
   soft deletion.
-- **Transactions** - full CRUD with filtering (type, category, date range),
+- **Transactions** — full CRUD with filtering (type, category, date range),
   sorting, and pagination. Money is stored as `Decimal(12, 2)`, never float.
-- **Budgets** - a monthly limit per expense category, with live progress
+- **Budgets** — a monthly limit per expense category, with live progress
   (spent, remaining, percent used, over-budget flag).
-- **Reports** - monthly summary (income, expense, balance), spending by
+- **Reports** — monthly summary (income, expense, balance), spending by
   category with percentages, multi-month trends, and CSV export.
-- **Hardening** - Helmet headers, CORS, response compression, global and
+- **Hardening** — Helmet headers, CORS, response compression, global and
   auth-specific rate limiting, request IDs, structured logs (pino),
   fail-fast environment validation, and graceful shutdown.
 
@@ -47,7 +47,7 @@ structured logging.
 
 ## Architecture
 
-Each feature is a self-contained module with the same layered structure -
+Each feature is a self-contained module with the same layered structure —
 HTTP concerns never leak into business logic, and only repositories talk to
 the database:
 
@@ -90,7 +90,7 @@ clause), so one user can never read or modify another user's data.
 
 - Node.js ≥ 22
 - pnpm
-- Docker (for the PostgreSQL database) - or any PostgreSQL 16 instance
+- Docker (for the PostgreSQL database) — or any PostgreSQL 16 instance
 
 ### Setup
 
@@ -119,8 +119,8 @@ Interactive API docs (Swagger UI) are served at
 | ------------------- | -------------------------------- | ------------ |
 | `NODE_ENV`          | `dev`, `test`, or `prod`         | `dev`        |
 | `PORT`              | HTTP port                        | `3000`       |
-| `DATABASE_URL`      | PostgreSQL connection string     | - (required) |
-| `JWT_ACCESS_SECRET` | Secret for signing access tokens | - (required) |
+| `DATABASE_URL`      | PostgreSQL connection string     | — (required) |
+| `JWT_ACCESS_SECRET` | Secret for signing access tokens | — (required) |
 | `ACCESS_TTL`        | Access-token lifetime            | `15m`        |
 | `REFRESH_TTL_DAYS`  | Refresh-token lifetime in days   | `7`          |
 | `CORS_ORIGIN`       | Allowed CORS origin              | `*`          |
@@ -155,32 +155,32 @@ Base URL: `/api/v1`. All responses use a uniform envelope:
 
 ### Endpoints
 
-| Method   | Path                   | Auth | Description                            |
-| -------- | ---------------------- | ---- | -------------------------------------- |
-| `GET`    | `/health`              | -    | Service health and uptime              |
-| `POST`   | `/auth/register`       | -    | Create account, returns tokens         |
-| `POST`   | `/auth/login`          | -    | Log in, returns tokens                 |
-| `POST`   | `/auth/refresh`        | 🍪   | Rotate refresh token, new access token |
-| `POST`   | `/auth/logout`         | 🍪   | Revoke refresh token                   |
-| `GET`    | `/users/me`            | ✅   | Current user profile                   |
-| `PATCH`  | `/users/me`            | ✅   | Update profile                         |
-| `GET`    | `/categories`          | ✅   | List categories                        |
-| `POST`   | `/categories`          | ✅   | Create category                        |
-| `PATCH`  | `/categories/:id`      | ✅   | Update category                        |
-| `DELETE` | `/categories/:id`      | ✅   | Soft-delete category                   |
-| `GET`    | `/transactions`        | ✅   | List (filter, sort, paginate)          |
-| `POST`   | `/transactions`        | ✅   | Create transaction                     |
-| `GET`    | `/transactions/:id`    | ✅   | Get one transaction                    |
-| `PATCH`  | `/transactions/:id`    | ✅   | Update transaction                     |
-| `DELETE` | `/transactions/:id`    | ✅   | Soft-delete transaction                |
-| `GET`    | `/budgets`             | ✅   | Budgets with current-month progress    |
-| `POST`   | `/budgets`             | ✅   | Create budget for a category           |
-| `PATCH`  | `/budgets/:id`         | ✅   | Update budget                          |
-| `DELETE` | `/budgets/:id`         | ✅   | Soft-delete budget                     |
-| `GET`    | `/reports/summary`     | ✅   | Monthly income / expense / balance     |
-| `GET`    | `/reports/by-category` | ✅   | Monthly spending per category          |
-| `GET`    | `/reports/trends`      | ✅   | Income/expense trend over N months     |
-| `GET`    | `/reports/export`      | ✅   | Export transactions as CSV             |
+| Method   | Path                   | Auth   | Description                            |
+| -------- | ---------------------- | ------ | -------------------------------------- |
+| `GET`    | `/health`              | —      | Service health and uptime              |
+| `POST`   | `/auth/register`       | —      | Create account, returns tokens         |
+| `POST`   | `/auth/login`          | —      | Log in, returns tokens                 |
+| `POST`   | `/auth/refresh`        | Cookie | Rotate refresh token, new access token |
+| `POST`   | `/auth/logout`         | Cookie | Revoke refresh token                   |
+| `GET`    | `/users/me`            | Yes    | Current user profile                   |
+| `PATCH`  | `/users/me`            | Yes    | Update profile                         |
+| `GET`    | `/categories`          | Yes    | List categories                        |
+| `POST`   | `/categories`          | Yes    | Create category                        |
+| `PATCH`  | `/categories/:id`      | Yes    | Update category                        |
+| `DELETE` | `/categories/:id`      | Yes    | Soft-delete category                   |
+| `GET`    | `/transactions`        | Yes    | List (filter, sort, paginate)          |
+| `POST`   | `/transactions`        | Yes    | Create transaction                     |
+| `GET`    | `/transactions/:id`    | Yes    | Get one transaction                    |
+| `PATCH`  | `/transactions/:id`    | Yes    | Update transaction                     |
+| `DELETE` | `/transactions/:id`    | Yes    | Soft-delete transaction                |
+| `GET`    | `/budgets`             | Yes    | Budgets with current-month progress    |
+| `POST`   | `/budgets`             | Yes    | Create budget for a category           |
+| `PATCH`  | `/budgets/:id`         | Yes    | Update budget                          |
+| `DELETE` | `/budgets/:id`         | Yes    | Soft-delete budget                     |
+| `GET`    | `/reports/summary`     | Yes    | Monthly income / expense / balance     |
+| `GET`    | `/reports/by-category` | Yes    | Monthly spending per category          |
+| `GET`    | `/reports/trends`      | Yes    | Income/expense trend over N months     |
+| `GET`    | `/reports/export`      | Yes    | Export transactions as CSV             |
 
 ### Example
 

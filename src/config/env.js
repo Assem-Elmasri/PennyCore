@@ -1,21 +1,21 @@
-import 'dotenv/config';
-import { z } from 'zod';
+import "dotenv/config";
+import { z } from "zod";
 
 const schema = z.object({
-  NODE_ENV: z.enum(['dev', 'test', 'prod']).default('dev'),
+  NODE_ENV: z.enum(["dev", "test", "prod"]).default("dev"),
   PORT: z.coerce.number().default(3000),
   DATABASE_URL: z.string().min(1),
   JWT_ACCESS_SECRET: z.string().min(32),
   JWT_REFRESH_SECRET: z.string().min(32),
-  ACCESS_TTL: z.string().default('15m'),
+  ACCESS_TTL: z.string().default("15m"),
   REFRESH_TTL_DAYS: z.coerce.number().default(7),
-  CORS_ORIGIN: z.string().default('*'),
+  CORS_ORIGIN: z.string().default("http://localhost:5173"),
 });
 
 const parsed = schema.safeParse(process.env);
 
 if (!parsed.success) {
-  console.error('Invalid environment', parsed.error.flatten().fieldErrors);
+  console.error("Invalid environment", parsed.error.flatten().fieldErrors);
   process.exit(1);
 }
 
